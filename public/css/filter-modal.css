@@ -1,0 +1,358 @@
+/* Filter Modal Styles */
+.filter-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease;
+}
+
+.filter-modal.active {
+    display: block;
+}
+
+.filter-modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+}
+
+.filter-modal-content {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    box-shadow: -8px 0 40px rgba(0, 0, 0, 0.15);
+    animation: slideInRight 0.3s ease;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+.filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.filter-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+    color: #1f2937;
+}
+
+.filter-close {
+    background: none;
+    border: none;
+    font-size: 32px;
+    color: #6b7280;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+}
+
+.filter-close:hover {
+    color: #1f2937;
+}
+
+.filter-body {
+    padding: 20px 24px;
+}
+
+.filter-section {
+    margin-bottom: 32px;
+}
+
+.filter-section:last-child {
+    margin-bottom: 0;
+}
+
+.filter-section-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #1f2937;
+}
+
+/* Sort Options */
+.sort-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.radio-option:hover {
+    border-color: #14b8a6;
+    background: #f0fdfa;
+}
+
+.radio-option input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    accent-color: #14b8a6;
+    cursor: pointer;
+}
+
+.radio-option span {
+    font-size: 15px;
+    color: #374151;
+}
+
+/* Property Type Grid */
+.property-type-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.type-card {
+    position: relative;
+    cursor: pointer;
+}
+
+.type-card input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.type-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 24px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 16px;
+    transition: all 0.2s;
+    background: white;
+}
+
+.type-card:hover .type-card-content {
+    border-color: #14b8a6;
+    background: #f0fdfa;
+}
+
+.type-card.active .type-card-content,
+.type-card input[type="checkbox"]:checked+.type-card-content {
+    border-color: #14b8a6;
+    background: #14b8a6;
+    color: white;
+}
+
+.type-card-content svg {
+    width: 32px;
+    height: 32px;
+    color: #6b7280;
+    transition: color 0.2s;
+}
+
+.type-card.active .type-card-content svg,
+.type-card input[type="checkbox"]:checked+.type-card-content svg {
+    color: white;
+}
+
+.type-card-content span {
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    transition: color 0.2s;
+}
+
+.type-card.active .type-card-content span,
+.type-card input[type="checkbox"]:checked+.type-card-content span {
+    color: white;
+}
+
+/* Price Inputs */
+.price-inputs {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.price-input-box {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.price-input-box:focus {
+    border-color: #14b8a6;
+}
+
+.price-input-box::placeholder {
+    color: #9ca3af;
+}
+
+.price-separator {
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+/* Facilities Grid */
+.facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.facility-checkbox {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.facility-checkbox:hover {
+    border-color: #14b8a6;
+    background: #f0fdfa;
+}
+
+.facility-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    accent-color: #14b8a6;
+    cursor: pointer;
+}
+
+.facility-checkbox span {
+    font-size: 14px;
+    color: #374151;
+}
+
+/* Filter Footer */
+.filter-footer {
+    display: flex;
+    gap: 12px;
+    padding: 16px 24px;
+    border-top: 1px solid #e5e7eb;
+    background: white;
+}
+
+.btn-reset,
+.btn-apply {
+    flex: 1;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+}
+
+.btn-reset {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.btn-reset:hover {
+    background: #e5e7eb;
+}
+
+.btn-apply {
+    background: #14b8a6;
+    color: white;
+}
+
+.btn-apply:hover {
+    background: #0d9488;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3);
+}
+
+/* Date Input Styling */
+.date-input-field {
+    cursor: pointer;
+}
+
+.date-input-field::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.6;
+}
+
+.date-input-field::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+    .filter-modal-content {
+        max-width: 100%;
+    }
+
+    .property-type-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .facilities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .price-inputs {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .price-separator {
+        display: none;
+    }
+}

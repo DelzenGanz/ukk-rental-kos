@@ -1,0 +1,78 @@
+/* Authentication Pages Styles */
+.auth-container {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #f6efe4 0%, #faf7f2 100%);
+}
+
+.auth-card {
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.auth-card .card-body {
+    background: white;
+}
+
+.auth-card .text-primary {
+    color: #14b8a6 !important;
+}
+
+.auth-card .form-control {
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    padding: 0.75rem 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-card .form-control:focus {
+    border-color: #14b8a6;
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+}
+
+.auth-card .btn-primary {
+    background: #14b8a6;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.auth-card .btn-primary:hover {
+    background: #0d9488;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3);
+}
+
+.auth-card .btn-primary:active {
+    transform: translateY(0);
+}
+
+.auth-card hr {
+    opacity: 0.1;
+}
+
+.auth-card .alert {
+    border-radius: 12px;
+    font-size: 0.9rem;
+}
+
+.auth-card .form-label {
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.auth-card .form-text {
+    color: #6b7280;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .auth-container {
+        min-height: 100vh;
+        padding: 1rem 0;
+    }
+
+    .auth-card .card-body {
+        padding: 2rem 1.5rem !important;
+    }
+}
